@@ -61,6 +61,12 @@ def _rules(lang):
     en = lang == "en"
     T = (lambda e, s: e if en else s)
     return [
+        # Twitch Recap — до правил просмотра: «смотреть» они съели бы раньше
+        (r"смотреть ещё больше стримов", lambda m: T("watch even more streams",
+                                                    "ver aún más transmisiones")),
+        (r"смотреть стримы", lambda m: T("watch streams", "ver transmisiones")),
+        (r"открыть свой Twitch Recap (\d{4})", lambda m: T(f"open your Twitch Recap {m.group(1)}",
+                                                           f"abrir tu Twitch Recap {m.group(1)}")),
         # TwitchCon — офлайн (короткая и полная формы)
         (rf"(?:купить )?билет на (?:офлайн-мероприятие )?TwitchCon(?: — офлайн)?,? \(?(\d+) (?:день|дня|дней)\)?",
          lambda m: T(f"TwitchCon ticket — in-person event, {_days(m.group(1), lang)}",
@@ -94,6 +100,12 @@ def _rules(lang):
         (r"создать клип и поделиться им", lambda m: T("create a clip and share it",
                                                       "crear un clip y compartirlo")),
         (r"создать клип", lambda m: T("create a clip", "crear un clip")),
+        # Twitch Charity
+        (r"пожертвовать от \$(\d+) через Twitch Charity",
+         lambda m: T(f"donate ${m.group(1)} or more via Twitch Charity",
+                     f"donar ${m.group(1)} o más con Twitch Charity")),
+        (r"пожертвовать через Twitch Charity", lambda m: T("donate via Twitch Charity",
+                                                          "donar con Twitch Charity")),
         # Bits
         (r"потратить (\d+) Bits", lambda m: T(f"spend {m.group(1)} Bits", f"usar {m.group(1)} Bits")),
         (r"потратить Bits", lambda m: T("spend Bits", "usar Bits")),

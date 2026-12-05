@@ -67,6 +67,12 @@ def _step_ru(step):
         return "состоять в DJ-программе Twitch"
     if t == "turbo":
         return "оформить подписку Turbo"
+    if t == "charity_tool":
+        # twitch_charity_tool (01.12.2026, Together for Good): пожертвование через
+        # благотворительный сбор Twitch Charity на канале стримера; amount — в $.
+        amount = step.get("amount")
+        return (f"пожертвовать от ${amount} через Twitch Charity" if amount
+                else "пожертвовать через Twitch Charity")
     if t == "unlock":
         # twitch_unlock (14.10.2026): этап «получи другой значок» — эволюции
         # покемонов. Какой именно, называть нельзя: SD пока путает set_id в этом
@@ -75,7 +81,7 @@ def _step_ru(step):
     return None
 
 
-PAID_STEP_TYPES = {"subscription", "subscription_gift", "bits", "twitchcon", "turbo"}
+PAID_STEP_TYPES = {"subscription", "subscription_gift", "bits", "twitchcon", "turbo", "charity_tool"}
 
 
 def cost_from_steps(steps, fallback):
@@ -263,6 +269,17 @@ def condition_from_helix(desc):
     if not desc:
         return None
     raw = desc.lower()
+    # Twitch Recap (01.12.2026): «earned by viewing your 2026 Twitch Recap and
+    # watching (even more) streams» / «by checking out your 2026 Twitch Recap».
+    # Общее правило ниже дало бы голое «смотреть эфир» — а главное тут сам Recap.
+    m = re.search(r"(?:view|check)\w*(?: out)? your (\d{4}) twitch recap", raw)
+    if m:
+        text = f"Открыть свой Twitch Recap {m.group(1)}"
+        if re.search(r"watching even more streams", raw):
+            text += " и смотреть ещё больше стримов"
+        elif re.search(r"watching streams", raw):
+            text += " и смотреть стримы"
+        return text
     parts = []
     if re.search(r"subscrib|gift", raw):
         parts.append("оформить или подарить подписку")

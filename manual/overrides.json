@@ -18,5 +18,35 @@
     "запись. Файл едет вместе с кодом (deploy.sh); сбор подхватывает правку за ≤ 2 мин.",
     "Ключи, начинающиеся с '_', игнорируются.",
     "Запись с ошибкой в формате пропускается целиком, владелец получает алерт overrides-invalid."
-  ]
+  ],
+  "silver-recap": {
+    "start": "2026-12-01",
+    "end": null,
+    "cost": "free",
+    "link": {
+      "label": "Twitch Recap",
+      "url": "https://www.twitch.tv/annual-recap"
+    },
+    "source": "Twitch Recap 2026 открыт с 01.12 (SD завёл значки 01.12 ~20:40 UTC, уже выдаются); дат и цены у SD нет"
+  },
+  "purple-recap": {
+    "start": "2026-12-01",
+    "end": null,
+    "cost": "free",
+    "link": {
+      "label": "Twitch Recap",
+      "url": "https://www.twitch.tv/annual-recap"
+    },
+    "source": "Twitch Recap 2026 открыт с 01.12 (SD завёл значки 01.12 ~20:40 UTC, уже выдаются); дат и цены у SD нет"
+  },
+  "gold-recap": {
+    "start": "2026-12-01",
+    "end": null,
+    "cost": "free",
+    "link": {
+      "label": "Twitch Recap",
+      "url": "https://www.twitch.tv/annual-recap"
+    },
+    "source": "Twitch Recap 2026 открыт с 01.12 (SD завёл значки 01.12 ~20:40 UTC, уже выдаются); дат и цены у SD нет"
+  }
 }

@@ -40,6 +40,10 @@ EN_CHAT = -1003
      "Own the previous evolution badge, then watch for 20 minutes on 3 different days",
      "Tener la insignia de la evolución anterior, luego ver 20 minutos en 3 días distintos"),
     ("Оформить 2 подписки 1 уровня", "Get 2 tier 1 subs", "Suscribirse con 2 suscripciones de nivel 1"),
+    ("Пожертвовать от $5 через Twitch Charity", "Donate $5 or more via Twitch Charity",
+     "Donar $5 o más con Twitch Charity"),
+    ("Открыть свой Twitch Recap 2026 и смотреть стримы", "Open your Twitch Recap 2026 and watch streams",
+     "Abrir tu Twitch Recap 2026 y ver transmisiones"),
 ])
 def test_translate(ru, en, es):
     assert translate_condition(ru, "en") == en

@@ -124,3 +124,23 @@ def test_streamer_steps():
     assert describe_steps_ru([[{"type": "twitch_stream", "minutes": 60}]]) == "Провести стрим 1 час"
     assert cost_from_steps(steps, None) == "free"
     assert _problems(steps) == []
+
+
+def test_charity_tool_step():
+    """01.12.2026 Together for Good: twitch_charity_tool — пожертвование, значок платный."""
+    from twitch_badges.domain.conditions import cost_from_steps, describe_steps_ru
+    steps = [[{"type": "twitch_charity_tool", "amount": 5}]]
+    assert describe_steps_ru(steps) == "Пожертвовать от $5 через Twitch Charity"
+    assert cost_from_steps(steps, "free") == "paid"
+
+
+def test_recap_condition_from_description():
+    """01.12.2026 Twitch Recap: не голое «смотреть эфир», а сам Recap."""
+    from twitch_badges.domain.conditions import condition_from_helix
+    assert condition_from_helix("This badge was earned by checking out your 2026 Twitch Recap.") \
+        == "Открыть свой Twitch Recap 2026"
+    assert condition_from_helix("This badge was earned by viewing your 2026 Twitch Recap and "
+                                "watching streams.") == "Открыть свой Twitch Recap 2026 и смотреть стримы"
+    assert condition_from_helix("This badge was earned by viewing your 2026 Twitch Recap and watching "
+                                "even more streams. Legendary!") \
+        == "Открыть свой Twitch Recap 2026 и смотреть ещё больше стримов"
