@@ -77,7 +77,17 @@ def _step_ru(step):
         # twitch_unlock (14.10.2026): этап «получи другой значок» — эволюции
         # покемонов. Какой именно, называть нельзя: SD пока путает set_id в этом
         # шаге (у venusaur стоит blastoise), а ошибка в посте хуже общей фразы.
+        # 08.12.2026 Twitch Recap: цепочка Silver → Purple → Gold, и SD кладёт в
+        # шаг название значка — называем его: «эволюция» тут была бы неправдой.
+        titles = [((b or {}).get("version") or {}).get("title")
+                  for b in step.get("twitch_global_chat_badges") or []]
+        titles = [t for t in titles if t]
+        if len(titles) == 1:
+            return f"иметь значок «{titles[0]}»"
         return "иметь предыдущий значок эволюции"
+    if t == "recap":
+        # twitch_recap (08.12.2026): посмотреть свой итог года Twitch Recap.
+        return "открыть свой Twitch Recap"
     return None
 
 

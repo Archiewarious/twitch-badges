@@ -20,33 +20,24 @@
     "Запись с ошибкой в формате пропускается целиком, владелец получает алерт overrides-invalid."
   ],
   "silver-recap": {
-    "start": "2026-12-01",
-    "end": null,
-    "cost": "free",
     "link": {
       "label": "Twitch Recap",
       "url": "https://www.twitch.tv/annual-recap"
     },
-    "source": "Twitch Recap 2026 открыт с 01.12 (SD завёл значки 01.12 ~20:40 UTC, уже выдаются); дат и цены у SD нет"
+    "source": "08.12.2026 SD заполнил даты и условия сам; оставлена только ссылка (у SD её нет)"
   },
   "purple-recap": {
-    "start": "2026-12-01",
-    "end": null,
-    "cost": "free",
     "link": {
       "label": "Twitch Recap",
       "url": "https://www.twitch.tv/annual-recap"
     },
-    "source": "Twitch Recap 2026 открыт с 01.12 (SD завёл значки 01.12 ~20:40 UTC, уже выдаются); дат и цены у SD нет"
+    "source": "08.12.2026 SD заполнил даты и условия сам; оставлена только ссылка (у SD её нет)"
   },
   "gold-recap": {
-    "start": "2026-12-01",
-    "end": null,
-    "cost": "free",
     "link": {
       "label": "Twitch Recap",
       "url": "https://www.twitch.tv/annual-recap"
     },
-    "source": "Twitch Recap 2026 открыт с 01.12 (SD завёл значки 01.12 ~20:40 UTC, уже выдаются); дат и цены у SD нет"
+    "source": "08.12.2026 SD заполнил даты и условия сам; оставлена только ссылка (у SD её нет)"
   }
 }

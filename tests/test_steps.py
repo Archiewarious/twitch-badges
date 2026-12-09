@@ -144,3 +144,25 @@ def test_recap_condition_from_description():
     assert condition_from_helix("This badge was earned by viewing your 2026 Twitch Recap and watching "
                                 "even more streams. Legendary!") \
         == "Открыть свой Twitch Recap 2026 и смотреть ещё больше стримов"
+
+
+def test_recap_chain_steps():
+    """08.12.2026 Twitch Recap: twitch_recap и unlock с названием значка."""
+    from twitch_badges.domain.conditions import describe_steps_ru
+    assert describe_steps_ru([[{"type": "twitch_recap"}]]) == "Открыть свой Twitch Recap"
+    steps = [[{"type": "twitch_unlock", "twitch_global_chat_badges": [
+        {"set_id": "silver-recap", "version": {"id": "1", "title": "Silver Recap"}}]}],
+        [{"type": "twitch_watch", "minutes": 20, "days": 2}]]
+    assert describe_steps_ru(steps) == ("Иметь значок «Silver Recap», затем смотреть эфир "
+                                        "20 минут в 2 разных дня")
+    assert _problems(steps) == [] and _problems([[{"type": "twitch_recap"}]]) == []
+
+
+def test_staff_badge_never_active_even_with_window():
+    """Twitchiversary — значок сотрудников: окно от SD не делает его «доступным»."""
+    from datetime import datetime, timezone
+    from twitch_badges.domain.classify import classify
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    w = {"start": datetime(2021, 10, 23, tzinfo=timezone.utc), "end": None, "group": None}
+    r = classify(None, "user-anniversary", {}, {"user-anniversary": [w]}, now)
+    assert r["status"] == "ended" and r["note_kind"] == "staff"

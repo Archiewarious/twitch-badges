@@ -65,8 +65,11 @@ def _rules(lang):
         (r"смотреть ещё больше стримов", lambda m: T("watch even more streams",
                                                     "ver aún más transmisiones")),
         (r"смотреть стримы", lambda m: T("watch streams", "ver transmisiones")),
-        (r"открыть свой Twitch Recap (\d{4})", lambda m: T(f"open your Twitch Recap {m.group(1)}",
-                                                           f"abrir tu Twitch Recap {m.group(1)}")),
+        (r"открыть свой Twitch Recap(?: (\d{4}))?",
+         lambda m: T(f"open your Twitch Recap{' ' + m.group(1) if m.group(1) else ''}",
+                     f"abrir tu Twitch Recap{' ' + m.group(1) if m.group(1) else ''}")),
+        (r"иметь значок «([^»]+)»", lambda m: T(f"own the “{m.group(1)}” badge",
+                                                f"tener la insignia «{m.group(1)}»")),
         # TwitchCon — офлайн (короткая и полная формы)
         (rf"(?:купить )?билет на (?:офлайн-мероприятие )?TwitchCon(?: — офлайн)?,? \(?(\d+) (?:день|дня|дней)\)?",
          lambda m: T(f"TwitchCon ticket — in-person event, {_days(m.group(1), lang)}",

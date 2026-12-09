@@ -25,6 +25,12 @@ NO_DATE_GRACE_HOURS = 3
 
 def classify(cx, set_id, catalog_badge, windows_by_id, now, page_info=None, twitch_links=None):
     windows = windows_by_id.get(set_id, [])
+    # Служебные значки — раньше окон: 17.11.2026 модератор SD завёл Twitchiversary
+    # (user-anniversary) availability «с 2021-10-23», и значок сотрудников вышел бы
+    # «новым, можно получить» — спасла лишь битая картинка.
+    if set_id in STAFF:
+        return {"status": "ended", "window": None, "group": None,
+                "note_kind": "staff", "manual_note": STAFF[set_id]}
     # Кампанию отменили: SD ставит флаг на значок каталога. Окно могло остаться
     # «будущим», но получить значок уже нельзя — не анонсируем и не шлём «стартовало».
     if catalog_badge.get("cancelled") is True:
@@ -69,9 +75,6 @@ def classify(cx, set_id, catalog_badge, windows_by_id, now, page_info=None, twit
         note, cost = PERMANENT[set_id]
         return {"status": "active", "window": None, "group": "__permanent__",
                 "note_kind": None, "manual_note": note, "manual_cost": cost}
-    if set_id in STAFF:
-        return {"status": "ended", "window": None, "group": None,
-                "note_kind": "staff", "manual_note": STAFF[set_id]}
     if set_id in INVITE:
         return {"status": "ended", "window": None, "group": None,
                 "note_kind": "invite", "manual_note": INVITE[set_id]}
