@@ -61,6 +61,13 @@ def _rules(lang):
     en = lang == "en"
     T = (lambda e, s: e if en else s)
     return [
+        # Unity Guilds (ручное условие из overrides) — целой фразой
+        (r"стримерам-партнёрам и компаньонам: пройти опрос стримера в панели автора, подать заявку "
+         r"в Unity Guild и после одобрения вступить в её Discord",
+         lambda m: T("for Partners and Affiliates: complete the Streamer Survey in your dashboard, "
+                     "apply to a Unity Guild and join its Discord once accepted",
+                     "para Partners y Afiliados: completar la encuesta de streamer en tu panel, "
+                     "postularte a un Unity Guild y unirte a su Discord al ser aceptado")),
         # Twitch Recap — до правил просмотра: «смотреть» они съели бы раньше
         (r"смотреть ещё больше стримов", lambda m: T("watch even more streams",
                                                     "ver aún más transmisiones")),

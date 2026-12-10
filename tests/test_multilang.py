@@ -172,3 +172,15 @@ def test_no_double_article():
     cap = fit_channel_caption("ending", r, {}, loc=EN)
     assert "the The" not in re.sub(r"<[^>]+>", "", cap)
     assert "to any streamer in The Witcher 3: Wild Hunt category" in re.sub(r"<[^>]+>", "", cap)
+
+
+def test_manual_conditions_translate():
+    """Каждое ручное условие из overrides переводится — иначе EN/ES скажут «уточняются»."""
+    import json
+    from pathlib import Path
+    ov = json.loads((Path(__file__).resolve().parent.parent / "manual" / "overrides.json").read_text())
+    for sid, o in ov.items():
+        if sid.startswith("_") or not o.get("condition"):
+            continue
+        for lang in ("en", "es"):
+            assert translate_condition(o["condition"], lang), (sid, lang)

@@ -337,3 +337,17 @@ def test_check_records_ignores_known_windows(tmp_path, fx):
     finally:
         site.load_known_windows = orig
     assert called == [] and p == []
+
+
+def test_override_applies_to_orphan_event_record():
+    """Unity Guilds (10.12.2026): у события SD нет значка, условие — только списком в
+    тексте; ручное условие из overrides должно дойти и до такой записи."""
+    from twitch_badges.domain.records import RecordsContext, build_records
+    snap = load_fixture()["snapshot"]
+    snap["events"].append({"title": "Guild Test", "content": "A badge is available for joining.",
+                           "start_at_date": "2026-09-01", "end_at_date": "2026-11-01",
+                           "twitch_global_badges": []})
+    recs = build_records(snap, RecordsContext(now=T0, overrides={
+        "guild-test": {"condition": "Вступить в гильдию", "cost": "free"}}))
+    r = next(r for r in recs if r["set_id"] == "guild-test")
+    assert r["condition"] == "Вступить в гильдию" and r["cost"] == "free"

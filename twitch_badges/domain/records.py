@@ -123,7 +123,7 @@ def _previous_year_art(slug, badges):
     return (url or None), f"{family}-{best[0]}"
 
 
-def add_orphan_event_records(cx, records, snapshot, now):
+def add_orphan_event_records(cx, records, snapshot, now, overrides=None):
     """ФОЛБЭК C: событие с датами, у которого НЕТ НИ ОДНОГО бейджа — ни привязанного
     (twitch_global_badges пуст), ни своего в каталоге.
 
@@ -186,6 +186,11 @@ def add_orphan_event_records(cx, records, snapshot, now):
             "dates_coarse": not (ev.get("start_at_time") or ev.get("end_at_time")),
             "from_orphan_event": True,
         }
+        if (overrides or {}).get(slug):
+            # Ручные данные и для записи-события: у Unity Guilds (10.12.2026) условие
+            # есть лишь списком Objectives в тексте SD — разбор его не берёт.
+            apply_manual_overrides({slug: [window]}, {slug: overrides[slug]})
+            start, end = window["start"], window["end"]
         if start and end and start <= now <= effective_end(window):
             status = "active"
         elif start and now < start:
@@ -307,7 +312,7 @@ def build(snapshot, ctx: RecordsContext) -> Built:
     for rec in raw:
         by_set.setdefault(rec["set_id"], []).append(rec)
     records = [aggregate_family(members) for members in by_set.values()]
-    records = add_orphan_event_records(cx, records, snapshot, now)
+    records = add_orphan_event_records(cx, records, snapshot, now, ctx.overrides)
     records = canonicalize_categories(cx, records, snapshot.get("category_names") or {})
     return Built(inherit_group_category(records), cx.category_urls)
 

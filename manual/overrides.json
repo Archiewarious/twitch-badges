@@ -39,5 +39,10 @@
       "url": "https://www.twitch.tv/annual-recap"
     },
     "source": "08.12.2026 SD заполнил даты и условия сам; оставлена только ссылка (у SD её нет)"
+  },
+  "unity-guilds": {
+    "condition": "Стримерам-партнёрам и компаньонам: пройти опрос стримера в панели автора, подать заявку в Unity Guild и после одобрения вступить в её Discord",
+    "cost": "free",
+    "source": "10.12.2026: текст события SD «Unity Guilds» (Objectives); значка в каталоге SD и Twitch пока нет"
   }
 }
