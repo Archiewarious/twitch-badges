@@ -67,6 +67,12 @@ def _step_ru(step):
         return "состоять в DJ-программе Twitch"
     if t == "turbo":
         return "оформить подписку Turbo"
+    if t == "gift_sub_level_counter":
+        # twitch_gift_sub_level_counter (18.12.2026, Bonus Round Gifter Badges):
+        # уровень на «счётчике подарков» стримера — 1, 6 и 9 у Epic/Ultra/Ultimate.
+        level = step.get("level")
+        return (f"достичь уровня {level} на счётчике подарков стримера" if level
+                else "дарить подписки на счётчике подарков стримера")
     if t == "charity_tool":
         # twitch_charity_tool (01.12.2026, Together for Good): пожертвование через
         # благотворительный сбор Twitch Charity на канале стримера; amount — в $.
@@ -91,7 +97,7 @@ def _step_ru(step):
     return None
 
 
-PAID_STEP_TYPES = {"subscription", "subscription_gift", "bits", "twitchcon", "turbo", "charity_tool"}
+PAID_STEP_TYPES = {"subscription", "subscription_gift", "bits", "twitchcon", "turbo", "charity_tool", "gift_sub_level_counter"}
 
 
 def cost_from_steps(steps, fallback):

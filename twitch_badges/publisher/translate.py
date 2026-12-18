@@ -110,6 +110,13 @@ def _rules(lang):
         (r"создать клип и поделиться им", lambda m: T("create a clip and share it",
                                                       "crear un clip y compartirlo")),
         (r"создать клип", lambda m: T("create a clip", "crear un clip")),
+        # Gifting Counter (Bonus Round)
+        (r"достичь уровня (\d+) на счётчике подарков стримера",
+         lambda m: T(f"reach level {m.group(1)} on a streamer's Gifting Counter",
+                     f"alcanzar el nivel {m.group(1)} en el contador de regalos de un streamer")),
+        (r"дарить подписки на счётчике подарков стримера",
+         lambda m: T("gift subs on a streamer's Gifting Counter",
+                     "regalar suscripciones en el contador de regalos de un streamer")),
         # Twitch Charity
         (r"пожертвовать от \$(\d+) через Twitch Charity",
          lambda m: T(f"donate ${m.group(1)} or more via Twitch Charity",

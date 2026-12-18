@@ -166,3 +166,23 @@ def test_staff_badge_never_active_even_with_window():
     w = {"start": datetime(2021, 10, 23, tzinfo=timezone.utc), "end": None, "group": None}
     r = classify(None, "user-anniversary", {}, {"user-anniversary": [w]}, now)
     assert r["status"] == "ended" and r["note_kind"] == "staff"
+
+
+def test_gift_sub_level_counter_step():
+    """18.12.2026 Bonus Round Gifter Badges: уровень на счётчике подарков, значок платный."""
+    from twitch_badges.domain.conditions import cost_from_steps, describe_steps_ru
+    steps = [[{"type": "twitch_gift_sub_level_counter", "tier": 1, "amount": 1, "level": 6}]]
+    assert describe_steps_ru(steps) == "Достичь уровня 6 на счётчике подарков стримера"
+    assert cost_from_steps(steps, "free") == "paid"
+    assert _problems(steps) == []
+    # новое поле в обычном шаге подарка не ломает разбор
+    gift = [[{"type": "twitch_gift_subscription", "tier": 1, "amount": 1, "gift_sub_level_counter_level": None}]]
+    assert describe_steps_ru(gift) and _problems(gift) == []
+
+
+def test_pinata_badges_are_permanent_channel_badges():
+    """01.12.2026 Piñata Breaker/MVP — канальные значки Hype Train без дат: не «слепая зона»."""
+    from datetime import datetime, timezone
+    from twitch_badges.domain.classify import classify
+    r = classify(None, "pinata-mvp", {}, {}, datetime(2026, 12, 18, tzinfo=timezone.utc))
+    assert r["group"] == "__permanent__" and r["status"] == "active"

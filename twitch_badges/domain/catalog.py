@@ -31,6 +31,8 @@ PERMANENT = {
     "sub-gifter": ("Подарить хотя бы одну подписку", "paid"),
     "anonymous-cheerer": ("Отправить Bits анонимно", "paid"),
     "hype-train": ("Принять участие в Hype Train на канале", "paid"),
+    "pinata-breaker": ("Нанести финальный удар по Hype Train Piñata на канале", "paid"),
+    "pinata-mvp": ("Стать лучшим вкладчиком Hype Train Piñata на канале", "paid"),
     "bits": ("Потратить Bits в чате канала", "paid"),
     "predictions": ("Участвовать в Predictions на канале", "free"),
     "moments": ("Создать Moment (клип-нарезку) на канале", "free"),
